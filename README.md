@@ -1,145 +1,145 @@
-# Bot Discord Modulaire
+# Modular Discord Bot
 
-Un bot Discord avec une architecture modulaire et bien structurée, utilisant MongoDB pour la persistance des données.
+A Discord bot with a modular, well-structured architecture, using MongoDB for data persistence.
 
-## Structure du Projet
+## Project Structure
 
 ```
 ewa/
 ├── config/
-│   └── config.js                    # Configuration centralisée
+│   └── config.js                    # Centralized configuration
 ├── handlers/
-│   ├── messageHandler.js            # Gestionnaire principal des messages
-│   ├── imageModerationHandler.js    # Modération des images
-│   ├── globalResponseHandler.js     # Réponses globales et ADC
-│   ├── messageTemplateHandler.js    # Gestion des templates de messages
-│   └── customGameHandler.js         # Gestion de la queue 5v5
+│   ├── messageHandler.js            # Main message handler
+│   ├── imageModerationHandler.js    # Image moderation
+│   ├── globalResponseHandler.js     # Global and ADC replies
+│   ├── messageTemplateHandler.js    # Message template management
+│   └── customGameHandler.js         # 5v5 queue management
 ├── models/
-│   ├── WatchedUser.js               # Modèle des utilisateurs surveillés
-│   ├── RandomResponseUser.js        # Modèle de l'utilisateur random
-│   ├── MessageTemplate.js           # Modèle des templates de messages
-│   ├── Player.js                    # Modèle des joueurs 5v5
-│   ├── Queue.js                     # Modèle de la queue 5v5
-│   └── PlayerStats.js               # Modèle des statistiques des joueurs
+│   ├── WatchedUser.js               # Watched users model
+│   ├── RandomResponseUser.js        # Random-reply target user model
+│   ├── MessageTemplate.js           # Message templates model
+│   ├── Player.js                    # 5v5 players model
+│   ├── Queue.js                     # 5v5 queue model
+│   └── PlayerStats.js               # Player statistics model
 ├── services/
-│   └── discordBot.js                # Service principal du bot
+│   └── discordBot.js                # Main bot service
 ├── utils/
-│   ├── logger.js                    # Utilitaire de logging
-│   ├── imageDetector.js             # Détection d'images
-│   ├── teamBuilder.js               # Algorithme de création d'équipes 5v5
-│   └── db.js                        # Connexion MongoDB
-├── index.js                         # Point d'entrée principal
+│   ├── logger.js                    # Logging utility
+│   ├── imageDetector.js             # Image detection
+│   ├── teamBuilder.js               # 5v5 team-building algorithm
+│   └── db.js                        # MongoDB connection
+├── index.js                         # Main entry point
 └── package.json
 ```
 
-## Fonctionnalités
+## Features
 
-### 1. Modération d'Images
+### 1. Image Moderation
 
-- Surveille une liste d'utilisateurs spécifiques (stockée en MongoDB)
-- Détecte les images et GIF (pièces jointes et liens)
-- Supprime automatiquement les messages contenant des images
-- Remplace par un GIF de remplacement avec le texte "crois le"
-- Supprime le message de remplacement après 5 secondes
+- Watches a list of specific users (stored in MongoDB)
+- Detects images and GIFs (attachments and links)
+- Automatically deletes messages that contain images
+- Replaces them with a substitute GIF captioned "crois le"
+- Deletes the substitute message after 5 seconds
 
-### 2. Réponses Aléatoires
+### 2. Random Replies
 
-- Surveille un utilisateur spécifique (configurable via commande)
-- Répond avec des messages aléatoires tous les 2-3 messages
-- Messages configurables dans `config/config.js`
+- Watches one specific user (configurable with a command)
+- Replies with a random message every 2-3 messages
+- Messages are configurable in `config/config.js`
 
-### 3. Réponses Globales
+### 3. Global Replies
 
-- Répond à tous les 5-6 messages avec des réponses aléatoires
-- Utilisateurs "bénis" exclus du décompte (définis dans le code)
-- Réponses : "pas lu", "après qui ta demandé", "bodycount ?", etc.
+- Replies every 5-6 messages with a random reply
+- "Blessed" users are left out of the count (defined in the code)
+- Replies (in French): "pas lu", "après qui ta demandé", "bodycount ?", etc.
 
-### 4. Réponses ADC
+### 4. ADC Replies
 
-- Déclenché quand l'utilisateur `324201004176375808` utilise les mots "adc", "ADC", "AD", etc.
-- Réponses automatiques sur le thème ADC/toplane
+- Triggered when a specific user uses the words "adc", "ADC", "AD", etc.
+- Automatic replies on the ADC/top lane theme
 
-### 5. Templates de Messages
+### 5. Message Templates
 
-- Création et gestion de templates de messages
-- Envoi via sélecteur de channel avec `@everyone`
-- Interface utilisateur intuitive avec menus déroulants
+- Create and manage message templates
+- Send them through a channel picker with `@everyone`
+- Intuitive interface with drop-down menus
 
-### 6. Queue 5v5 Custom
+### 6. Custom 5v5 Queue
 
-- Système de file d'attente pour organiser des parties 5v5
-- Sélection de rôles (Top, Jungle, Mid, ADC, Support, Fill)
-- Attribution de niveaux (1-5) pour l'équilibrage
-- Algorithme de backtracking pour un équilibrage optimal des équipes
-- Système de classement et statistiques des joueurs
-- Interface interactive avec boutons et menus déroulants
+- Queue system to organize 5v5 games
+- Role selection (Top, Jungle, Mid, ADC, Support, Fill)
+- Skill levels (1-5) for balancing
+- Backtracking algorithm for optimal team balance
+- Player ranking and statistics
+- Interactive interface with buttons and drop-down menus
 
-## Commandes
+## Commands
 
-### Commandes Accessibles à Tous les Membres
+### Commands Available to All Members
 
-#### Queue 5v5 Custom
+#### Custom 5v5 Queue
 
-- `!custom start` : Démarrer une queue 5v5
-- `!custom stop` : Arrêter et vider la queue
-- `!custom reset` : Vider la queue et recommencer
-- `!custom reroll` : Refaire les équipes avec les joueurs actuels
-- `!custom test` : Créer 10 joueurs de test prédéfinis
-- `!custom random` : Créer 10 joueurs avec rôles/niveaux aléatoires
+- `!custom start`: Start a 5v5 queue
+- `!custom stop`: Stop and clear the queue
+- `!custom reset`: Clear the queue and start over
+- `!custom reroll`: Rebuild the teams with the current players
+- `!custom test`: Create 10 predefined test players
+- `!custom random`: Create 10 players with random roles and levels
 
-#### Statistiques et Classement
+#### Stats and Ranking
 
-- `!classement` : Afficher le classement des joueurs
-- `!stats <@user>` : Afficher les stats détaillées d'un joueur
+- `!classement`: Show the player ranking
+- `!stats <@user>`: Show a player's detailed stats
 
-#### Autres
-- `!help` : Afficher la liste des commandes
+#### Other
+- `!help`: Show the list of commands
 
-### Commandes Administrateur
+### Admin Commands
 
-#### Gestion des Utilisateurs Surveillés
+#### Watched Users
 
-- `!addwatch <userId>` : Ajouter un utilisateur surveillé
-- `!removewatch <userId>` : Retirer un utilisateur surveillé
+- `!addwatch <userId>`: Add a watched user
+- `!removewatch <userId>`: Remove a watched user
 
-#### Gestion des Réponses Random
+#### Random Replies
 
-- `!setrandomuser <userId>` : Définir l'utilisateur cible des réponses random
-- `!removerandomuser` : Désactiver les réponses random
+- `!setrandomuser <userId>`: Set the target user for random replies
+- `!removerandomuser`: Turn random replies off
 
-#### Gestion des Templates
+#### Templates
 
-- `!createtemplate <nom> <contenu>` : Créer un template de message
-- `!listtemplates` : Lister tous les templates
-- `!deletetemplate <nom>` : Supprimer un template
-- `!sendmessage` : Envoyer un message via sélecteur
+- `!createtemplate <name> <content>`: Create a message template
+- `!listtemplates`: List all templates
+- `!deletetemplate <name>`: Delete a template
+- `!sendmessage`: Send a message through the picker
 
 #### Administration
 
-- `!resetclassement` : Réinitialiser le classement (Admin uniquement)
+- `!resetclassement`: Reset the ranking (admins only)
 
 ## Configuration
 
-### Variables d'Environnement
+### Environment Variables
 
-Créez un fichier `.env` à la racine du projet :
+Create a `.env` file at the project root:
 
 ```
-DISCORD_TOKEN=votre_token_discord
-MONGO_URL=votre_url_mongodb
-# TCGarden (tcgarden/README.md) : le même secret que BOT_API_SECRET sur le site
+DISCORD_TOKEN=your_discord_token
+MONGO_URL=your_mongodb_url
+# TCGarden (tcgarden/README.md): same secret as BOT_API_SECRET on the website
 TCGARDEN_BOT_SECRET=
 ```
 
 ### TCGarden
 
-Les commandes `!vitrine`, `!best`, `!profil`, `!booster`, `!carte` et `!tcg` publient des GIF animés du jeu de cartes TCGarden : voir [tcgarden/README.md](tcgarden/README.md).
+The `!vitrine`, `!best`, `!profil`, `!booster`, `!carte` and `!tcg` commands post animated GIFs from the TCGarden card game: see [tcgarden/README.md](tcgarden/README.md).
 
-### Configuration MongoDB
+### MongoDB
 
-- Toutes les données sont stockées en MongoDB
-- Connexion automatique au démarrage
-- Modèles Mongoose pour la persistance
+- All data is stored in MongoDB
+- Automatic connection at startup
+- Mongoose models for persistence
 
 ## Installation
 
@@ -147,7 +147,7 @@ Les commandes `!vitrine`, `!best`, `!profil`, `!booster`, `!carte` et `!tcg` pub
 npm install
 ```
 
-## Démarrage
+## Running
 
 ```bash
 npm start
@@ -155,79 +155,62 @@ npm start
 
 ## Architecture
 
-### Pattern Modulaire
+### Modular Pattern
 
-- **Séparation des responsabilités** : Chaque classe a une responsabilité unique
-- **Injection de dépendances** : Les dépendances sont injectées via le constructeur
-- **Configuration centralisée** : Toutes les constantes dans un seul fichier
-- **Logging unifié** : Système de logging centralisé avec des méthodes spécialisées
-- **Persistance MongoDB** : Données stockées en base avec Mongoose
+- **Separation of concerns**: each class has a single responsibility
+- **Dependency injection**: dependencies are passed in through the constructor
+- **Centralized configuration**: all constants live in a single file
+- **Unified logging**: one logging system with specialized methods
+- **MongoDB persistence**: data is stored in the database with Mongoose
 
-### Gestionnaires (Handlers)
+### Handlers
 
-- `MessageHandler` : Coordonne tous les autres gestionnaires et gère les commandes
-- `ImageModerationHandler` : Gère la modération des images
-- `GlobalResponseHandler` : Gère les réponses globales et ADC
-- `MessageTemplateHandler` : Gère les templates de messages
-- `CustomGameHandler` : Gère la queue 5v5 et le système de classement
+- `MessageHandler`: coordinates the other handlers and processes commands
+- `ImageModerationHandler`: handles image moderation
+- `GlobalResponseHandler`: handles global and ADC replies
+- `MessageTemplateHandler`: handles message templates
+- `CustomGameHandler`: handles the 5v5 queue and the ranking system
 
-### Modèles (Models)
+### Models
 
-- `WatchedUser` : Utilisateurs surveillés pour la modération
-- `RandomResponseUser` : Utilisateur cible des réponses random
-- `MessageTemplate` : Templates de messages
-- `Player` : Joueurs dans la queue 5v5
-- `Queue` : État de la queue 5v5
-- `PlayerStats` : Statistiques des joueurs
+- `WatchedUser`: users watched for moderation
+- `RandomResponseUser`: target user for random replies
+- `MessageTemplate`: message templates
+- `Player`: players in the 5v5 queue
+- `Queue`: state of the 5v5 queue
+- `PlayerStats`: player statistics
 
-### Utilitaires (Utils)
+### Utils
 
-- `Logger` : Système de logging avec des méthodes spécialisées
-- `ImageDetector` : Détection d'images dans les messages
-- `TeamBuilder` : Algorithme de backtracking pour l'équilibrage des équipes 5v5
-- `db.js` : Connexion et configuration MongoDB
+- `Logger`: logging system with specialized methods
+- `ImageDetector`: detects images in messages
+- `TeamBuilder`: backtracking algorithm that balances 5v5 teams
+- `db.js`: MongoDB connection and configuration
 
 ### Services
 
-- `DiscordBot` : Service principal qui gère la connexion Discord et les interactions
+- `DiscordBot`: main service that handles the Discord connection and interactions
 
-## Gestion d'Erreurs
+## Error Handling
 
-- Gestion des erreurs non capturées
-- Arrêt propre du bot avec `SIGINT` et `SIGTERM`
-- Logging détaillé des erreurs
-- Try-catch dans tous les gestionnaires
-- Gestion des erreurs MongoDB
+- Handling of uncaught errors
+- Graceful shutdown on `SIGINT` and `SIGTERM`
+- Detailed error logging
+- Try-catch in every handler
+- MongoDB error handling
 
-## Sécurité
+## Security
 
-- Commandes sensibles réservées aux administrateurs
-- Commandes custom et classement accessibles à tous les membres
-- Validation des entrées utilisateur
-- Gestion sécurisée des tokens et URLs
+- Sensitive commands are restricted to administrators
+- Custom queue and ranking commands are open to all members
+- User input validation
+- Secure handling of tokens and URLs
 
-## Extensibilité
+## Extensibility
 
-La structure modulaire permet d'ajouter facilement de nouvelles fonctionnalités :
+The modular structure makes it easy to add new features:
 
-1. Créer un nouveau gestionnaire dans `handlers/`
-2. Créer les modèles Mongoose nécessaires dans `models/`
-3. L'ajouter au `MessageHandler` ou `DiscordBot`
-4. Configurer les paramètres dans `config/config.js` ou en base
-
-## Utilisateurs Bénis
-
-Les utilisateurs suivants sont exclus du décompte des réponses globales :
-
-- 277825453580877824
-- 700466241265205368
-- 451379187031343104
-- 276060004262477825
-- 432610292342587392
-- 472911936951156740
-- 684773505157431347
-- 589065324834324500
-- 338222603829510164
-- 550737379460382752
-- 204255221017214977
-- 1397555801542889564
+1. Create a new handler in `handlers/`
+2. Create the Mongoose models it needs in `models/`
+3. Register it in `MessageHandler` or `DiscordBot`
+4. Configure its settings in `config/config.js` or in the database
